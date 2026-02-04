@@ -1,0 +1,57 @@
+.quick-weather-container {
+    border: none;
+    border-radius: 10px;
+    display: flex;
+    height: 300px;
+    width: 1000px;
+    border: none;
+    background-color: #000038;
+    color: #eedc82; 
+    margin: 100px  auto 0 auto;
+    border-radius: 8px;
+    box-shadow: rgba(0, 0, 56, 0.35) 0px 5px 15px;
+}
+
+.temperature-container {
+    display: flex;
+    width: 50%;
+    align-items: center;
+    justify-content: center;
+}
+
+.forecast-container {
+    display: flex;
+    flex-direction: column;
+    width: 50%;
+}
+
+.forecast {
+    height: 50%;
+    font-weight: 800;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+.temperature, .degrees {
+    font-size: 5rem;
+    font-weight: 800;
+}
+
+.forecast-p {
+    font-size: 5rem;
+}
+
+.icon {
+    display: flex;
+    background-image: url("/sun.jpg");
+    background-size: cover;
+     background-position: center;
+    background-repeat: no-repeat;
+    height: 150px;
+    width: 60%;
+    margin: 0 auto;
+    justify-content: center;
+    align-items: center
+}

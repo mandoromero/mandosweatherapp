@@ -1,0 +1,74 @@
+.weather-summary-container {
+    border: none;
+    border-radius: 10px;
+    width: 1000px;
+    height: 400px;
+    margin: 25px auto 0 auto;
+    display: flex;
+    flex-direction: column;
+    background-color: #000038;
+    color: #eedc82;
+    box-shadow: rgba(0, 0, 56, 0.35) 0px 5px 15px;
+}
+
+.temp-humidity,
+.wind-speed-direction {
+    height: 50%;
+    display: flex;
+    padding-top: 50px;
+}
+
+.temp, 
+.humidity,
+.wind-speed-container,
+.wind-direction-container {
+    width: 33%;
+}
+
+.feels-like, .gust-container {
+    width: 34%;
+}
+
+.temp, 
+.feels-like, 
+.humidity,
+.wind-speed-container,
+.gust-container,
+.wind-direction-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.temp-container, .feels-like-container {
+    display: flex;
+}
+
+.current-temp,
+.current-degree, 
+.feels-like-temp, 
+.feels-like-degree,
+.humidity-percentage,
+.wind-mph,
+.gust-mph,
+.direction {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-top: 20px;
+}
+
+.current-temp-p, 
+.feels-like-p, 
+.humidity-p,
+.wind-speed,
+.gust,
+.wind-direction {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin: 0;
+}
+
+
+
+
+

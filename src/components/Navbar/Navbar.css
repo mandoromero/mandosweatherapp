@@ -1,20 +1,19 @@
 nav {
     display: flex;
-    border: 1px dashed red;
     background-color: #000038;
     color: #eedc82;
+    max-height: 80px;
     margin: -10px -20px 0 -20px;
-  
 }
 
 h1 {
-    font-size: 2.5rem;
-    margin-left: 250px;
+    font-size: 2rem;
+    margin-left: 130px;
 }
 
 .get-weather-container {
     display: flex;
-    margin-left: 800px;
+    margin-left: 450px;
     gap: 100px;
     align-items: center;
 }

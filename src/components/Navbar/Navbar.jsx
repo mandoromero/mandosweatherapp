@@ -28,7 +28,13 @@ export default function Navbar() {
                     <option value="Apple Valley" className="location">Apple Valley</option>
                     <option value="Las Vegas" className="location">Las Vegas</option>
                 </select>
-                <button className="get-weather-btn" onClick={handleGetWeather}>Get Weather</button>
+                <button 
+                    className="get-weather-btn" 
+                    onClick={handleGetWeather}
+                    disabled={status === "loading"}
+                >
+                    Get Weather
+                </button>
             </div>
         </nav>
     )

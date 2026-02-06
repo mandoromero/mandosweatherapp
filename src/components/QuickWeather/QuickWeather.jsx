@@ -2,7 +2,7 @@ import { useSelector } from "react-redux";
 import "../QuickWeather/QuickWeather.css";
 
 export default function QuickWeather() {
-    const { temperature, condition, icon, status } = useSelector(
+    const { temperature, condition, icon, status, error } = useSelector(
         (state) => state.weather
     );
 
@@ -10,7 +10,7 @@ export default function QuickWeather() {
         return <p style={{ textAlign: "center" }}> {error}</p>;
     }
 
-    if (!temperature) return null;
+    if (temperature === null) return null;
 
     return (
         <div className="quick-weather-container">

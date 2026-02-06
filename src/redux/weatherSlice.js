@@ -2,19 +2,27 @@ import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 
 const API_KEY = import.meta.env.VITE_WEATHER_API_KEY;
 
-// async thunk
+// Async thunk to fetch weather data
 export const fetchWeather = createAsyncThunk(
   "weather/fetchWeather",
-  async (city) => {
-    const res = await fetch(
-      `https://api.weatherapi.com/v1/current.json?key=${API_KEY}&q=${city}&aqi=no`
-    );
+  async (city, { rejectWithValue }) => {
+    try {
+      const res = await fetch(
+        `https://api.weatherapi.com/v1/forecast.json?key=${API_KEY}&q=${city}&days=1&aqi=no`
+      );
 
-    if (!res.ok) {
-      throw new Error("Failed to fetch weather");
+      const data = await res.json();
+
+      console.log("WEATHER APPI RESPONSE:", data);
+
+      if (!res.ok || data.error) {
+        throw new Error(data?.error?.message || "Failed to fetch weather");
+      }
+
+      return data;
+    } catch (err) {
+      return rejectWithValue(err.message);
     }
-
-    return res.json();
   }
 );
 
@@ -28,41 +36,70 @@ const initialState = {
   windMph: null,
   gustMph: null,
   windDir: "",
-  status: "idle",
+  sunrise: "",
+  sunset: "",
+  moonPhase: "",
+  moonIllumination: null,
+  status: "idle", // "idle" | "loading" | "succeeded" | "failed"
   error: null,
 };
 
 const weatherSlice = createSlice({
   name: "weather",
   initialState,
-  reducers: {},
+  reducers: {
+    clearWeather: () => initialState, // optional: reset state
+  },
   extraReducers: (builder) => {
     builder
+      // Loading state
       .addCase(fetchWeather.pending, (state) => {
         state.status = "loading";
+        state.error = null;
       })
-      .addCase(fetchWeather.fulfilled, (state, action) => {
-        const data = action.payload;
 
-        state.city = data.location.name;
-        state.temperature = data.current.temp_f;
-        state.feelsLike = data.current.feelslike_f;
-        state.humidity = data.current.humidity;
-        state.condition = data.current.condition.text;
-        state.icon = data.current.condition.icon;
-        state.windMph = data.current.wind_mph;
-        state.gustMph = data.current.gust_mph;
-        state.windDir = data.current.wind_dir;
+      // Successful fetch
+      .addCase(fetchWeather.fulfilled, (state, action) => {
+       
+        console.log("FULLFILLED PAYLOAD:", action.payload);
+       
+        const payload = action.payload || {};
+
+        // Safely extract current data
+        const current = payload.current || {};
+        const condition = current.condition || {};
+
+        // Safely extract forecast + astro
+        const forecast = payload.forecast || {};
+        const forecastDay = forecast.forecastday?.[0] || {};
+        const astro = forecastDay.astro || {};
+
+        // Populate state
+        state.city = payload.location?.name || "";
+        state.temperature = current.temp_f ?? null;
+        state.feelsLike = current.feelslike_f ?? null;
+        state.humidity = current.humidity ?? null;
+        state.condition = condition.text || "";
+        state.icon = condition.icon || "";
+        state.windMph = current.wind_mph ?? null;
+        state.gustMph = current.gust_mph ?? null;
+        state.windDir = current.wind_dir || "";
+
+        state.sunrise = astro.sunrise || "";
+        state.sunset = astro.sunset || "";
+        state.moonPhase = astro.moon_phase || "";
+        state.moonIllumination = astro.moon_illumination ?? null;
+
         state.status = "succeeded";
       })
+
+      // Failed fetch
       .addCase(fetchWeather.rejected, (state, action) => {
         state.status = "failed";
-        state.error = action.error.message;
+        state.error = action.payload || "Something went wrong";
       });
   },
 });
 
-console.log("API KEY:", import.meta.env.VITE_WEATHER_API_KEY);
-
-
+export const { clearWeather } = weatherSlice.actions;
 export default weatherSlice.reducer;
